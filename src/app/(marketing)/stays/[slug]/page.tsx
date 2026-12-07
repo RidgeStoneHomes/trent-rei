@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cancellationSentence, depositSentence, getProperty, hasComingSoon, listedProperties, propertyPath, site } from "@/config/site";
 import { ComingSoonCard } from "@/components/ComingSoonCard";
+import { OwnerRezWidget } from "@/components/OwnerRezWidget";
 import { Media } from "@/components/Media";
 import { Gallery } from "@/components/Gallery";
 import { BookingWidget } from "@/components/BookingWidget";
@@ -216,6 +217,21 @@ export default async function PropertyPage({
           </p>}
         </aside>
       </section>
+
+      {property.ownerRezWidget && (
+        <section id="inquire" className="scroll-mt-24 border-t border-ink/5 bg-white/60">
+          <div className="container-x py-16">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow">Have a question?</p>
+              <h2 className="mt-3 text-4xl">Send us an inquiry</h2>
+              <p className="mt-3 text-ink-soft">Ask about dates, groups or special requests and we'll get back to you quickly.</p>
+            </div>
+            <div className="mx-auto mt-8 max-w-3xl">
+              <OwnerRezWidget propertyId={property.ownerRezWidget.propertyId} widgetId={property.ownerRezWidget.widgetId} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {other && (
         <section className="border-t border-ink/5">

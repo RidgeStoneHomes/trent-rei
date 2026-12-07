@@ -94,6 +94,8 @@ export type Property = {
   name: string;
   // Words that identify this home among OwnerRez properties (name or street address)
   ownerRezMatch?: string[];
+  // OwnerRez Booking/Inquiry widget embed IDs (OwnerRez → Settings → Widgets)
+  ownerRezWidget?: { propertyId: string; widgetId: string };
   headline: string;
   summary: string;
   story: string[];
@@ -140,6 +142,7 @@ export const properties: Property[] = [
   {
     slug: "ironwood-acres",
     ownerRezMatch: ["ironwood", "328 brandon"],
+    ownerRezWidget: { propertyId: "d5764eec2c7b42e58d15f009ea5d1e11", widgetId: "b459f4d6c24a42489c77db657abba18e" },
     name: "Ironwood Acres", // 328 Brandon Way
     headline: "Putting green + hot tub on a private acre, 2 miles from Highport Marina",
     summary:
