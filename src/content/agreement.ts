@@ -4,7 +4,7 @@ import { formatMoney } from "@/lib/money";
 
 // IMPORTANT: This is a starting template, not legal advice. Have a Texas attorney
 // review it before launch, then bump AGREEMENT_VERSION whenever the text changes.
-export const AGREEMENT_VERSION = "2026-11-v2";
+export const AGREEMENT_VERSION = "2026-12-v3";
 
 type AgreementInput = {
   property: Property;

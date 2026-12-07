@@ -31,7 +31,7 @@ export const site = {
     bookingWindowDays: 180,
     // Refundable damage deposit, held on the guest's card by OwnerRez (Rules > Security Deposits).
     // Keep these numbers in sync with OwnerRez.
-    securityDeposit: { cents: 100000, heldDaysBefore: 2, releasedDaysAfter: 7 },
+    securityDeposit: { cents: 50000, heldDaysBefore: 2, releasedDaysAfter: 7 },
   },
 
   // Texas state hotel occupancy tax is 6%; add county/city rates for your address.
