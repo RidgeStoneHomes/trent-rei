@@ -3,6 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { cancellationSentence, depositSentence, getProperty, hasComingSoon, listedProperties, propertyPath, site } from "@/config/site";
 import { ComingSoonCard } from "@/components/ComingSoonCard";
 import { OwnerRezWidget } from "@/components/OwnerRezWidget";
+import { PropertyJsonLd } from "@/components/PropertyJsonLd";
+import { propertyFacts } from "@/lib/facts";
 import { Media } from "@/components/Media";
 import { Gallery } from "@/components/Gallery";
 import { BookingWidget } from "@/components/BookingWidget";
@@ -18,7 +20,15 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProperty((await params).slug);
   if (p?.comingSoon) return {};
-  return p ? { title: p.name, description: p.summary, alternates: { canonical: propertyPath(p.slug) } } : {};
+  if (!p) return {};
+  const description = `${p.name}: ${p.bedrooms}-bedroom luxury vacation home in Pottsboro on Lake Texoma, sleeps ${p.maxGuests}. ${p.highlights.slice(0, 3).join(". ")}. Book direct for the best rate.`;
+  const ogImage = p.heroPhoto?.src ?? p.images[0]?.src;
+  return {
+    title: `${p.name} · Luxury Lake Texoma Vacation Rental`,
+    description,
+    alternates: { canonical: propertyPath(p.slug) },
+    openGraph: { title: `${p.name} · Lake Texoma`, description, url: propertyPath(p.slug), images: ogImage ? [{ url: ogImage }] : undefined },
+  };
 }
 
 export default async function PropertyPage({
@@ -47,6 +57,7 @@ export default async function PropertyPage({
 
   return (
     <>
+      <PropertyJsonLd property={property} />
       <section className="container-x pt-10">
         <p className="eyebrow animate-rise">{property.location}</p>
         <h1 className="mt-3 animate-rise text-5xl [animation-delay:100ms] sm:text-6xl">{property.name}</h1>
@@ -160,6 +171,16 @@ export default async function PropertyPage({
             </p>
             <Link href="/experiences" className="btn-brass mt-6">Learn more</Link>
           </div>
+
+          <h2 className="mt-12 text-3xl">{property.name} at a glance</h2>
+          <dl className="mt-4 divide-y divide-ink/10 rounded-2xl bg-white/70 px-5 text-sm ring-1 ring-ink/5">
+            {propertyFacts(property).map((f) => (
+              <div key={f.label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+                <dt className="font-medium">{f.label}</dt>
+                <dd className="text-ink-soft">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
 
           <RateTable property={property} today={todayLocal()} until={addDays(todayLocal(), site.policies.bookingWindowDays)} />
 
