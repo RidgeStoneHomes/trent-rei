@@ -38,6 +38,7 @@ export function Footer() {
           <Link href="/trip" className="link-draw block w-fit py-1 hover:text-sand">Guest Login</Link>
           <Link href="/experiences" className="link-draw block w-fit py-1 hover:text-sand">Insider Perks</Link>
           <Link href="/#guide" className="link-draw block w-fit py-1 hover:text-sand">Area Guide</Link>
+          <Link href="/guides" className="link-draw block w-fit py-1 hover:text-sand">Lake Texoma trip guides</Link>
           <Link href="/share" className="link-draw block w-fit py-1 hover:text-sand">Share the Lake</Link>
           <Link href="/#faq" className="link-draw block w-fit py-1 hover:text-sand">FAQ</Link>
           <Link href="/policies" className="link-draw block w-fit py-1 hover:text-sand">Policies</Link>

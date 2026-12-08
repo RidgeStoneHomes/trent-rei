@@ -1,6 +1,7 @@
 import { listedProperties, propertyPath, site, hasComingSoon } from "@/config/site";
 import { faqs } from "@/content/faq";
 import { areaGuide } from "@/content/guide";
+import { guides } from "@/content/guides";
 import { propertyFacts } from "@/lib/facts";
 import { siteUrl } from "@/lib/url";
 
@@ -31,6 +32,10 @@ Monthly stays (30+ nights) for project crews, relocating families, insurance (AL
 ## Around Lake Texoma
 
 ${areaGuide.map((g) => `- **${g.place}** (${g.category}): ${g.note}`).join("\n")}
+
+## Trip guides
+
+${guides.map((g) => `- [${g.title}](${siteUrl(`/guides/${g.slug}`)}): ${g.description}`).join("\n")}
 
 ## Frequently asked questions
 

@@ -10,7 +10,6 @@ const nav = [
   { href: "/experiences", label: "Insider Perks" },
   { href: "/#guide", label: "Area Guide" },
   { href: "/extended-stays", label: "Extended Stays" },
-  { href: "/share", label: "Share the Lake" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -48,7 +47,7 @@ export function Header({ promo }: { promo?: React.ReactNode }) {
           <span>{site.brand}</span>
           <span className={`hidden text-[10px] font-sans uppercase tracking-luxe sm:inline ${clear ? "text-brass-light" : "text-brass-dark"}`}>Lake Texoma</span>
         </Link>
-        <nav className="hidden items-center gap-7 text-sm lg:flex">
+        <nav className="hidden items-center gap-6 whitespace-nowrap text-sm lg:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="link-draw pb-0.5">{n.label}</Link>
           ))}
