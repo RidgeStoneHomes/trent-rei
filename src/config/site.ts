@@ -24,7 +24,7 @@ export const site = {
     // Check-in details (door code, Wi-Fi) are revealed this many days before arrival
     arrivalDetailsDays: 3,
     checkInTime: "4:00 PM",
-    checkOutTime: "11:00 AM",
+    checkOutTime: "10:00 AM",
     // Unpaid holds release after this many minutes
     holdMinutes: 30,
     // Furthest arrival a guest can book, in days from today (match OwnerRez Rules > Booking Window)

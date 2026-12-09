@@ -85,7 +85,7 @@ export const guides: Guide[] = [
         list: [
           "Friday: check in at 4 PM, putting contest on the lit green, dinner off the grill, then poker in the game room",
           "Saturday: tee time in the morning at a course in the Denison or Sherman area, an afternoon nap or a lake cruise, then dinner in downtown Denison",
-          "Sunday: one last putting session, a hot tub soak, and check out by 11 AM",
+          "Sunday: one last putting session, a hot tub soak, and check out by 10 AM",
         ],
       },
       {
