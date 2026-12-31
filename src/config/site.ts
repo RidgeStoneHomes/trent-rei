@@ -363,7 +363,6 @@ export const properties: Property[] = [
       parking: "Driveway parking only. Please don't park on the street or the grass.", // PLACEHOLDER: add "Driveway fits # vehicles"
       notes: [
         "Hot tub is ready on arrival; please shower before soaking.",
-        "Firewood: PLACEHOLDER (e.g. one starter bundle provided; more available nearby).",
       ],
     },
   },
